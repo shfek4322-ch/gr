@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구룡성채</title>
+<meta name="claude:search" content="1992년 홍콩 구룡성채를 배경으로 한 느와르 세계관 소개 사이트. 철문 입장 화면 뒤에서 경계구역에서 청홍회와 백사회의 거래를 목격한 사람, 세 주인공(위지우, 아호, 백청문), 세 세력, 주요 장소를 하나씩 읽어 볼 수 있다. 비 내리는 네온 간판과 낡은 페인트 글씨 분위기의 어두운 페이지. 홍콩 느와르, 캐릭터 채팅 세계관 설정집과 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* layout idea: a closed shop shutter you roll up; inside, hanging vertical signs, a case file of people, and a tabbed street scene per place */
+:root{--ink:#0c0a09;--ink2:#16100e;--paper:#ece2c8;--dim:#a39880;--red:#d93a2b;--lime:#c3d447;--amber:#e2a53a;--line:#2d2420;
+--serif:'Noto Serif KR','Noto Serif TC',serif;--hanja:'Noto Serif TC','Noto Serif KR',serif;--sans:'IBM Plex Sans KR',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+body.locked{overflow:hidden}
+html{scrollbar-width:thin;scrollbar-color:#6b2a22 var(--ink)}
+*{scrollbar-width:thin;scrollbar-color:#6b2a22 var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--ink);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a2f25,#4a1d18);border:2px solid var(--ink);border-radius:6px;box-shadow:0 0 6px rgba(217,58,43,.35)}
+::-webkit-scrollbar-thumb:hover{background:var(--red)}
+::-webkit-scrollbar-corner{background:var(--ink)}
+h1,h2,h3,p{margin:0}
+h2,h3{text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="worn" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="3" seed="11" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 8.6" result="chips"/>
+    <feComposite in="wob" in2="chips" operator="in"/>
+  </filter>
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+</svg>
+
+<!-- ============ 입장 ============ -->
+<style>
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden}
+.gate[hidden]{display:none}
+.shutter{position:absolute;inset:0;transition:transform 1.25s cubic-bezier(.72,0,.18,1);
+background:
+ radial-gradient(60% 40% at 50% 8%,rgba(217,58,43,.30),transparent 70%),
+ radial-gradient(40% 30% at 85% 90%,rgba(195,212,71,.10),transparent 70%),
+ repeating-linear-gradient(180deg,#1b1613 0 15px,#0e0b0a 15px 18px),
+ #0e0b0a;box-shadow:0 18px 50px rgba(0,0,0,.8)}
+.shutter::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 18%,transparent 82%,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,transparent 0 120px,rgba(255,255,255,.025) 120px 121px)}
+.gate.open .shutter{transform:translateY(-104%)}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .5s}
+.gate-inner{position:relative;z-index:2;text-align:center;padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:18px;transition:opacity .5s}
+.gate.open .gate-inner,.gate.open #rain{opacity:0}
+.g-year{font:500 12px/1 var(--mono);letter-spacing:.42em;color:var(--dim);text-transform:uppercase}
+.g-sign{font-family:var(--hanja);font-weight:900;font-size:clamp(64px,17vw,176px);line-height:1;letter-spacing:.06em;color:var(--red);filter:url(#worn);text-shadow:0 0 28px rgba(217,58,43,.55);animation:flick 2.4s steps(1) 1}
+.g-sign span{display:block;padding:0 .06em}
+@keyframes flick{0%{opacity:0}8%{opacity:.9}12%{opacity:.1}18%{opacity:1}26%{opacity:.25}30%,100%{opacity:1}}
+.g-ko{font:900 clamp(20px,4.2vw,30px)/1.3 var(--serif);letter-spacing:.2em;color:var(--paper)}
+.g-ko small{display:block;margin-top:6px;font:400 13px/1.4 var(--mono);letter-spacing:.3em;color:var(--dim)}
+.g-btn{margin-top:10px;display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 22px;background:var(--paper);color:var(--ink);border:0;border-radius:2px;cursor:pointer;font:600 17px/1 var(--sans);letter-spacing:.14em;box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--paper),0 10px 30px rgba(0,0,0,.6);transition:transform .2s,background .2s}
+.g-btn span{font:900 30px/1 var(--hanja);color:var(--red)}
+.g-btn:hover{transform:translateY(-2px);background:#fff6dc}
+</style>
+<div class="gate" id="gate" role="dialog" aria-label="구룡성채 입장">
+  <div class="shutter"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="gate-inner">
+    <p class="g-year">1992.11 · Kowloon</p>
+    <h1 class="g-sign" aria-label="구룡성채"><span lang="zh-Hant">九龍城寨</span></h1>
+    <p class="g-ko">구룡성채<small>KOWLOON WALLED CITY</small></p>
+    <button class="g-btn" id="enter" type="button"><span lang="zh-Hant">入</span>입장하기</button>
+  </div>
+</div>
+
+<!-- ============ 상단 메뉴 ============ -->
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,10,9,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:900 20px/1 var(--hanja);letter-spacing:.12em;color:var(--red);text-decoration:none}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.nav li a{display:block;padding:8px 12px;font:500 14px/1 var(--sans);letter-spacing:.1em;text-decoration:none;color:var(--paper);border-radius:2px}
+.nav li a:hover{background:var(--line)}
+.nav li a[aria-current="page"]{background:var(--paper);color:var(--ink)}
+.panel[hidden]{display:none}
+.snd{flex:0 0 auto;width:40px;height:34px;display:grid;place-items:center;background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:2px;cursor:pointer;font:500 17px/1 var(--sans);transition:background .2s,border-color .2s,color .2s}
+.snd:hover{background:var(--line)}
+.snd[aria-pressed="true"]{border-color:var(--red);color:var(--red);box-shadow:0 0 10px rgba(217,58,43,.35)}
+.snd .off{display:none;text-decoration:line-through;text-decoration-thickness:2px}
+.snd[aria-pressed="false"] .on{display:none}.snd[aria-pressed="false"] .off{display:inline}
+.nav-r{display:flex;align-items:center;gap:10px}
+.brand,.nav li a{white-space:nowrap}
+@media (max-width:520px){.nav-in{padding:10px 12px;gap:8px}.brand{font-size:16px;letter-spacing:.04em}.nav-r{gap:4px}.nav ul{gap:0}.nav li a{padding:8px 7px;font-size:13px;letter-spacing:.02em}}
+</style>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#world" lang="zh-Hant">九龍城寨</a>
+    <div class="nav-r">
+    <nav aria-label="주요 메뉴"><ul>
+      <li><a href="#world">세계관</a></li>
+      <li><a href="#factions">세력</a></li>
+      <li><a href="#cast">인물</a></li>
+      <li><a href="#places">장소</a></li>
+    </ul></nav>
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="배경음 켜기" title="배경음"><span class="on" aria-hidden="true">♪</span><span class="off" aria-hidden="true">♪</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 세계관 ============ -->
+<style>
+.world-lead{max-width:60ch;font:600 clamp(19px,3vw,25px)/1.6 var(--serif);margin-bottom:30px;text-wrap:balance}
+.world-lead em{font-style:normal;color:var(--red)}
+.tiles{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles li{padding:16px 16px 14px;border:1px solid var(--line);background:var(--ink2)}
+.tiles b{display:block;font:500 clamp(20px,3vw,28px)/1.2 var(--mono);color:var(--paper);letter-spacing:-.01em}
+.tiles span{display:block;margin-top:6px;font-size:13px;color:var(--dim)}
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.wcard{padding:22px 22px 24px;background:var(--ink2);border:1px solid var(--line);border-left:3px solid var(--red)}
+.wcard:nth-child(3n+2){border-left-color:var(--lime)}
+.wcard:nth-child(3n){border-left-color:var(--amber)}
+.wcard h3{font:900 21px/1.3 var(--serif);margin-bottom:8px}
+.wcard p{font-size:14.8px;color:#d6ccb4}
+.wcard p+p{margin-top:8px}
+.wcard.wide{grid-column:1/-1}
+.wlist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;margin-top:4px}
+.wlist li{font-size:14.8px;color:#d6ccb4;padding-left:14px;position:relative}
+.wlist li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:2px;background:var(--red)}
+.wlist li b{color:var(--paper);font-weight:700}
+.wcard.wide.know .wlist li::before{background:var(--amber)}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}.wgrid{grid-template-columns:1fr}.wlist{grid-template-columns:1fr}}
+</style>
+<section class="sec panel" id="world" aria-labelledby="world-t">
+  <div class="sec-head">
+    <h2 id="world-t">세계관</h2><span class="zh" lang="zh-Hant">世界</span>
+  </div>
+  <p class="world-lead">법이 닿지 않는 도시, 구룡성채. 1992년 11월 비 오는 밤, 당신은 경계구역에서 <em>청홍회와 백사회가 함께 벌인 일</em>을 보고 말았다. 양쪽 모두 당신을 처리해야 할 사람으로 본다.</p>
+  <div class="wgrid">
+    <article class="wcard">
+      <h3>때와 곳</h3>
+      <p>겹겹이 쌓인 건물, 머리 위로 엉킨 전선, 비에 번지는 네온. 청홍회, 백사회, 침가가 각자의 구역을 쥐고, 재개발 이야기가 오가면서 이권이 부딪친다.</p>
+    </article>
+    <article class="wcard">
+      <h3>당신의 처지</h3>
+      <p><b>어쩌다 그 자리에 있었는지, 무엇을 어떻게 봤는지는 당신이 정한다.</b></p>
+    </article>
+    <article class="wcard">
+      <h3>협약 3조와 진영</h3>
+      <p>청홍회와 백사회의 협약 3조는 경계구역 목격자를 양쪽의 공동 관할로 묶는다. 시작은 위지우가 먼저 선점한 청홍회 쪽. 진영을 옮길 수 있지만 큰 대가가 따른다.</p>
+    </article>
+    <article class="wcard">
+      <h3>세 사람</h3>
+      <p>위지우는 보호와 통제로, 아호는 한 걸음 떨어진 곁에서, 백청문은 규칙과 논리로 당신을 대한다. 이들이 아는 것은 당신이 현장에 있었다는 사실뿐이고, 나머지는 말해 주기 전까지 모른다.</p>
+    </article>
+    <article class="wcard wide">
+      <h3>할 수 있는 것</h3>
+      <ul class="wlist">
+        <li><b>도망친다.</b> 성공하기 어렵고, 붙잡히면 붙잡은 쪽으로 끌려간다. 대면한 뒤 다시 도망칠 수도 있다.</li>
+        <li><b>따진다.</b> 처리하겠다는 말에 협약 3조를 들어 되받을 수 있다.</li>
+        <li><b>협상한다.</b> 멈추겠다고 하거나 조건에 합의하면 쫓고 쫓기는 일이 끝난다.</li>
+        <li><b>숨고 도움을 받는다.</b> 백사회와 침가가 은신처와 치료를 내줄 수 있다. 공짜는 없고 정보, 노동, 침묵 같은 대가가 따른다.</li>
+        <li><b>진영을 옮긴다.</b> 당신이 직접 고르는 장면에서만 바뀐다. 옛 진영의 추궁과 협약 교섭이 뒤따른다.</li>
+        <li><b>관계를 쌓는다.</b> 세 사람의 태도는 당신의 행동이 쌓인 만큼 달라진다.</li>
+      </ul>
+    </article>
+      </div>
+</section>
+
+<!-- ============ 세력 ============ -->
+<style>
+.subtabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 24px;padding-bottom:8px}
+.subtabs button{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:baseline;gap:8px;padding:10px 16px;background:transparent;color:var(--paper);border:1px solid var(--line);cursor:pointer;font:600 15px/1.2 var(--sans);transition:background .2s,color .2s,border-color .2s}
+.subtabs button small{font:700 12px/1 var(--hanja);letter-spacing:.14em;color:var(--dim)}
+.subtabs button:hover{background:var(--ink2)}
+.subtabs button[aria-selected="true"]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.subtabs button[aria-selected="true"] small{color:#6b5f4e}
+.sec{max-width:1120px;margin:0 auto;padding:48px 20px 20px;min-height:70vh}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.sec-head h2{font:900 clamp(28px,5vw,44px)/1.2 var(--serif)}
+.sec-head .zh{font:700 clamp(18px,3vw,24px)/1 var(--hanja);letter-spacing:.3em;color:var(--dim)}
+.sec-head p{flex-basis:100%;max-width:58ch;color:var(--dim);font-size:15px}
+.fac-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.fac-grid .fac{max-width:860px}
+.fac [hidden],.others[hidden],.person[hidden],.mini[hidden],.fac[hidden]{display:none}
+.fac{--c:var(--red);position:relative;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:22px 20px 24px;background:var(--ink2);border:1px solid var(--line);border-top:3px solid var(--c)}
+.fac.b{--c:var(--lime)}.fac.c{--c:var(--amber)}
+.hang{position:relative;padding-top:26px}
+.hang::before,.hang::after{content:"";position:absolute;top:0;width:2px;height:26px;background:var(--dim)}
+.hang::before{left:12px}.hang::after{right:12px}
+.hang .board{writing-mode:vertical-rl;text-orientation:upright;font:900 clamp(34px,4vw,46px)/1.15 var(--hanja);letter-spacing:.14em;padding:18px 12px;border:3px solid var(--c);color:var(--c);filter:url(#worn);text-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent);min-height:190px;display:flex;align-items:center;justify-content:center}
+.fac h3{font:900 24px/1.2 var(--serif);margin-bottom:4px}
+.fac .tag{font:500 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--c);margin-bottom:12px}
+.fac p{font-size:14.5px;color:#d6ccb4}
+.chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{padding:3px 9px;border:1px solid var(--line);font-size:12.5px;color:var(--paper)}
+.fac dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.fac dt{color:var(--dim)}.fac dd{margin:0}
+.others{margin-top:0;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.oth{padding:16px 18px;border:1px dashed var(--line);display:flex;gap:16px;align-items:baseline;font-size:14px;color:#d6ccb4}
+.oth b{display:flex;flex-direction:column;gap:6px;font:700 20px/1 var(--hanja);letter-spacing:.12em;color:var(--paper);white-space:nowrap}
+.oth b small{font:600 13px/1 var(--sans);letter-spacing:.14em;color:var(--dim)}
+@media (max-width:720px){.others{grid-template-columns:1fr}}
+</style>
+<section class="sec panel" id="factions" aria-labelledby="fac-t">
+  <div class="sec-head">
+    <h2 id="fac-t">세력</h2><span class="zh" lang="zh-Hant">三方</span>
+    <p>성채 안팎의 이권을 나눠 쥔 세 조직. 청홍회와 백사회는 협약으로 묶여 있고, 침가는 두 조직 사이를 노린다.</p>
+  </div>
+  <div class="subtabs" id="st-fac" role="tablist" aria-label="세력 선택"></div>
+  <div class="fac-grid">
+    <article class="fac a" data-key="a" data-label="청홍회" data-zh="青紅會">
+      <div class="hang"><div class="board" lang="zh-Hant">青紅會</div></div>
+      <div>
+        <h3>청홍회</h3>
+        <p class="tag">성채 외곽 · 큰길 · 항만</p>
+        <p>성채를 실질적으로 지배하는 조직. 외곽의 큰길 상가와 야시장, 마작관과 항만을 장부로 쥐고 있다. 3년 전 전보스 진태령이 죽은 뒤 위지우가 이어받았고, 원로 진장로는 규율과 명분으로 새 보스를 압박한다.</p>
+        <ul class="chips"><li>도박</li><li>환전·대부</li><li>야시장 보호비</li><li>항만</li></ul>
+        <dl><dt>보스</dt><dd>위지우</dd><dt>원로</dt><dd>진장로</dd><dt>구역</dt><dd>마작관 · 입구 큰길 상가 · 야시장 · 항만</dd><dt>당신</dt><dd>위지우가 먼저 선점한 목격자 (기본 진영)</dd></dl>
+      </div>
+    </article>
+    <article class="fac b" data-key="b" data-label="백사회" data-zh="白蛇會">
+      <div class="hang"><div class="board" lang="zh-Hant">白蛇會</div></div>
+      <div>
+        <h3>백사회</h3>
+        <p class="tag">성채 내부</p>
+        <p>성채 안쪽 안골목에서 몸을 돌보고 먹이는 조직. 무면허 진료소 골목과 지하 우물, 소공장 골목이 이들의 구역에 있다. 보스 백청문이 경계구역의 일에 직접 나서고, 협약 3조를 앞세워 목격자 관할을 주장한다.</p>
+        <ul class="chips"><li>무면허 의료</li><li>우물·수도</li><li>소공장</li></ul>
+        <dl><dt>보스</dt><dd>백청문</dd><dt>원로</dt><dd>하장로</dd><dt>구역</dt><dd>진료소 골목 · 지하 우물 · 소공장 골목</dd></dl>
+      </div>
+    </article>
+    <article class="fac c" data-key="c" data-label="침가" data-zh="沈家">
+      <div class="hang"><div class="board" lang="zh-Hant">沈家</div></div>
+      <div>
+        <h3>침가</h3>
+        <p class="tag">동부 시장</p>
+        <p>시장을 쥔 일가. 수장 침귀는 웃는 얼굴로 협박하는 사람이다. 재개발 이권을 노리며 청홍회와 이권이 부딪친다.</p>
+        <ul class="chips"><li>용역</li><li>밀수</li><li>재개발</li></ul>
+        <dl><dt>수장</dt><dd>침귀</dd><dt>구역</dt><dd>동부 시장</dd></dl>
+      </div>
+    </article>
+  </div>
+  <div class="others" data-key="x" data-label="그 밖의 세력" data-zh="其他">
+    <div class="oth"><b><span lang="zh-Hant">海風堂</span><small>해풍당</small></b><span>항만과 외부 자금을 쥔 중립 세력. 어느 편에도 서지 않는다.</span></div>
+    <div class="oth"><b><span lang="zh-Hant">警察</span><small>경찰</small></b><span>뇌물을 받는 쪽과 단속하는 쪽 사이를 오간다.</span></div>
+  </div>
+</section>
+
+<!-- ============ 인물 ============ -->
+<style>
+.pair,.minis{display:contents}
+.person{--c:var(--red);display:grid;grid-template-columns:minmax(0,360px) 1fr;background:var(--ink2);border:1px solid var(--line);max-width:900px}
+.person.ho{--c:var(--amber)}
+.person .pic{position:relative;aspect-ratio:4/5;overflow:hidden}
+.person .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.person .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,10,9,.92))}
+.person.bk{--c:var(--lime)}
+.person .pic.ph{background:radial-gradient(70% 55% at 50% 30%,rgba(195,212,71,.14),transparent 70%),repeating-linear-gradient(180deg,#171310 0 14px,#0f0c0a 14px 16px)}
+.person .pic.ph .big{position:absolute;left:0;right:0;top:18%;text-align:center;font:900 clamp(54px,9vw,84px)/1.1 var(--hanja);letter-spacing:.14em;color:var(--lime);opacity:.9;filter:url(#worn)}
+.person .nm{position:absolute;left:20px;bottom:16px;z-index:2}
+.person .nm h3{font:900 34px/1.1 var(--serif)}
+.person .nm span{display:block;margin-top:4px;font:700 18px/1 var(--hanja);letter-spacing:.3em;color:var(--c)}
+.person .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:14px}
+.role{font:500 12px/1.4 var(--mono);letter-spacing:.14em;color:var(--c)}
+.stats{display:flex;flex-wrap:wrap;gap:6px}
+.stats li{list-style:none;padding:3px 10px;border:1px solid var(--line);font:500 12.5px/1.5 var(--mono)}
+.stats{margin:0;padding:0}
+.person p{font-size:14.8px;color:#d6ccb4}
+.likes{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px;margin:0}
+.likes dt{color:var(--dim)}.likes dd{margin:0}
+.say{margin-top:auto;padding:12px 14px;border-left:3px solid var(--c);background:rgba(255,255,255,.03)}
+.say b{display:block;font:700 19px/1.4 var(--hanja);letter-spacing:.05em}
+.say i{display:block;font-style:normal;font-size:13.5px;color:var(--dim)}
+.mini{max-width:560px;padding:26px 26px 28px;background:var(--ink2);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.mini .zh{font:900 clamp(40px,8vw,56px)/1.1 var(--hanja);letter-spacing:.12em;color:var(--paper)}
+.mini h4{margin:0;font:600 16px/1.3 var(--sans)}
+.mini .meta{font:500 12px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em}
+.mini p{font-size:15px;color:#d6ccb4}
+.mini.ph{max-width:900px;padding:0;gap:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,320px) 1fr}
+.mini.ph[hidden]{display:none}
+.mini.ph .mpic{position:relative;aspect-ratio:4/5;overflow:hidden}
+.mini.ph .mpic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.mini.ph .mpic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,10,9,.92))}
+.mini.ph .mpic .zh{position:absolute;left:18px;bottom:14px;z-index:2;font:900 clamp(30px,6vw,40px)/1.1 var(--hanja);letter-spacing:.12em}
+.mini.ph .mb{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+@media (max-width:760px){.mini.ph{grid-template-columns:1fr}}
+.mini.late{opacity:.85}
+.noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:320px;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 40%,rgba(200,50,40,.18),transparent 65%),#0e0b0a;border:1px solid var(--line)}
+.noimg span{font:700 clamp(56px,12vw,120px)/1 var(--hanja);letter-spacing:.2em;color:var(--red);opacity:.85;text-shadow:0 0 24px rgba(220,60,40,.45)}
+.noimg em{font:500 13px/1 var(--mono);font-style:normal;color:var(--dim);letter-spacing:.2em}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.groups button{--gc:var(--paper);display:flex;align-items:baseline;gap:8px;padding:9px 16px;background:transparent;color:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gc);cursor:pointer;font:700 15px/1.2 var(--sans);transition:background .2s,color .2s}
+.groups button small{font:700 12px/1 var(--hanja);letter-spacing:.14em;color:var(--dim)}
+.groups button em{font:500 12px/1 var(--mono);font-style:normal;color:var(--dim)}
+.groups button:hover{background:var(--ink2)}
+.groups button[aria-selected="true"]{background:var(--ink2);border-color:var(--gc);box-shadow:0 0 0 1px var(--gc) inset}
+.groups button[aria-selected="true"] small,.groups button[aria-selected="true"] em{color:var(--gc)}
+.groups .g-a{--gc:var(--red)}.groups .g-b{--gc:var(--lime)}.groups .g-c{--gc:var(--amber)}.groups .g-x{--gc:#9aa0a6}
+@media (max-width:760px){.person{grid-template-columns:1fr}.person .pic{aspect-ratio:4/4.4}}
+</style>
+<section class="sec panel" id="cast" aria-labelledby="cast-t">
+  <div class="sec-head">
+    <h2 id="cast-t">등장인물</h2><span class="zh" lang="zh-Hant">人物</span>
+    <p>세 주인공 곁에 이 집과 성채의 사람들이 있다. 당신의 이름과 사연은 비워 두었다.</p>
+  </div>
+  <div class="groups" id="gr-cast" role="tablist" aria-label="소속 선택"></div>
+  <div class="subtabs" id="st-cast" role="tablist" aria-label="인물 선택"></div>
+  <div class="pair">
+    <article class="person" data-key="w" data-group="a" data-label="위지우" data-zh="魏知宇">
+      <div class="pic"><img src="img/wiji.jpg" alt="위지우" width="848" height="1280"><div class="nm"><h3>위지우</h3><span lang="zh-Hant">魏知宇</span></div></div>
+      <div class="body">
+        <p class="role">청홍회 보스</p>
+        <ul class="stats"><li>33세</li><li>188cm</li><li>INTJ 8w7</li></ul>
+        <p>전보스 진태령에게 주워져 자랐다. 조직을 굴리고 구역을 지키는 법만 배웠고 돌보는 법은 모른다. 사랑도 소유와 보호와 통제로만 표현한다. 말은 느긋하게 비꼬고, 감정은 표정보다 손과 호흡으로 거칠게 튄다.</p>
+        <dl class="likes"><dt>외형</dt><dd>옆가르마 흑발, 회색 눈, 눈썹 위 흉터, 넥타이 없는 검은 정장</dd><dt>좋아함</dt><dd>비 오는 밤, 뜨거운 차, 조용한 새벽</dd><dt>싫어함</dt><dd>배신, 거짓</dd></dl>
+        <div class="say"><b lang="zh-Hant">我嘅地方,我嘅人,我自己處理。</b><i>내 구역이고, 내 사람이다. 내가 처리해.</i></div>
+      </div>
+    </article>
+    <article class="person ho" data-key="h" data-group="a" data-label="아호" data-zh="阿豪">
+      <div class="pic"><img src="img/aho.jpg" alt="아호" width="848" height="1280"><div class="nm"><h3>아호</h3><span lang="zh-Hant">阿豪</span></div></div>
+      <div class="body">
+        <p class="role">위지우의 오른팔</p>
+        <ul class="stats"><li>29세</li><li>183cm</li><li>ESFJ 2w3</li></ul>
+        <p>성채의 고아였던 그를 진태령이 주워 키웠다. 위지우와 같은 집에서 자란 네 살 아래로, 보스의 사람 중 가장 가까이 있다. 정중하게 웃으며 비꼬고, 시킨 일은 틀림없이 해낸다. 성채의 길과 사람을 속속들이 안다.</p>
+        <dl class="likes"><dt>외형</dt><dd>검은 테이퍼드 머리, 호박색 눈, 걷어 올린 소매에 조끼</dd><dt>말투</dt><dd>존댓말에 능청, 보스 앞에서는 격식</dd></dl>
+        <div class="say"><b lang="zh-Hant">前面係死路,我頭先睇過。</b><i>앞은 막다른 길이에요. 아까 제가 봐 뒀어요.</i></div>
+      </div>
+    </article>
+    <article class="person bk" data-key="b" data-group="b" data-label="백청문" data-zh="白青文">
+      <div class="pic"><img src="img/baek.jpg" alt="백청문" width="848" height="1280"><div class="nm"><h3>백청문</h3><span lang="zh-Hant">白青文</span></div></div>
+      <div class="body">
+        <p class="role">백사회 보스</p>
+        <ul class="stats"><li>35세</li><li>ISTP</li></ul>
+        <p>백사회를 이끄는 보스. 조직의 자산을 챙기고, 무면허 의료 구역까지 직접 돌본다. 표정이 없고 느슨하며, 감정은 시선과 행동으로만 드러난다. 협약 3조를 근거로 경계구역 목격자의 공동 관할을 주장하고, 올 때마다 위지우와 부딪친다.</p>
+        <dl class="likes"><dt>외형</dt><dd>검은 반묶음에 옆으로 넘긴 앞머리, 어두운 셔츠에 긴 코트</dd><dt>말투</dt><dd>평탄한 반존대, 단답, 조직의 논리</dd></dl>
+        <div class="say"><b lang="zh-Hant">協議第三條。交界見到嘅人,兩邊一齊管。</b><i>협약 3조예요. 경계에서 본 사람은 양쪽이 같이 관리해요.</i></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="minis">
+    <article class="mini ph" data-key="q" data-group="a" data-label="칭아줌마" data-zh="青嬸">
+      <div class="mpic"><img src="img/npc-ching.jpg" alt="칭아줌마" width="960" height="540"><span class="zh" lang="zh-Hant">青嬸</span></div>
+      <div class="mb"><h4>칭아줌마</h4>
+      <p class="meta">58세 · 저택 가정부</p>
+      <p>위지우를 어린아이로 기억하는 사람. 따뜻하고 담백한 존댓말을 쓰며, 지난 일을 먼저 꺼내지 않는다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="g" data-group="c" data-label="침귀" data-zh="沈貴">
+      <div class="mpic"><img src="img/npc-chim.jpg" alt="침귀" width="960" height="540"><span class="zh" lang="zh-Hant">沈貴</span></div>
+      <div class="mb"><h4>침귀</h4>
+      <p class="meta">45세 · 침가 수장</p>
+      <p>웃으면서 협박하는 사람. 사람을 약점으로 본다. 직접 나서는 일은 드물다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="j" data-group="a" data-label="진장로" data-zh="秦長老">
+      <div class="mpic"><img src="img/npc-jin.jpg" alt="진장로" width="960" height="540"><span class="zh" lang="zh-Hant">秦長老</span></div>
+      <div class="mb"><h4>진장로</h4>
+      <p class="meta">63세 · 청홍회 원로</p>
+      <p>규율과 명분으로 위지우를 압박한다. 목격자 정리를 재촉하되 폭력보다 명분을 앞세운다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="nsoryu" data-group="b" data-label="소류" data-zh="蘇柳" style="--c:var(--lime)">
+      <div class="mpic"><img src="img/npc-soryu.jpg" alt="소류" width="848" height="1280"><span class="zh" lang="zh-Hant">蘇柳</span></div>
+      <div class="mb"><h4>소류</h4>
+      <p class="meta">26세 · 백청문 수하</p>
+      <p>백청문과 반대로 말이 많고 눈치가 빠르다. 상사가 삼킨 말을 대신 풀어서 들려주는 사람이라, 그의 입을 통해 백청문의 속내가 새어 나오기도 하고 엇나가기도 한다. 직접 위협하는 일은 없다.</p><dl class="likes"><dt>외형</dt><dd>헝클어진 짧은 검은 머리, 눈치 빠른 눈, 얇은 체격, 은귀걸이, 흰 티에 어두운 재킷</dd><dt>말투</dt><dd>가볍고 빠른 존댓말에 반말이 섞인다</dd></dl><div class="say"><b lang="zh-Hant">我老細唔會講,咁我幫佢講啦。</b><i>우리 윗분은 말씀 안 하실 테니, 제가 대신 할게요.</i></div>
+    </div>
+    </article>
+    <article class="mini ph" data-key="nbang" data-group="a" data-label="방숙" data-zh="方叔">
+      <div class="mpic"><img src="img/npc-bang.jpg" alt="방숙" width="848" height="1280"><span class="zh" lang="zh-Hant">方叔</span></div>
+      <div class="mb"><h4>방숙</h4>
+      <p class="meta">48세 · 마작관 지배인</p>
+      <p>아호가 형처럼 따르는 능글맞은 아저씨. 마작관 장부와 손님을 쥐고 있고, 농담 사이에 정보를 섞는다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="nha" data-group="b" data-label="하장로" data-zh="何長老">
+      <div class="mpic"><img src="img/npc-ha.jpg" alt="하장로" width="848" height="1280"><span class="zh" lang="zh-Hant">何長老</span></div>
+      <div class="mb"><h4>하장로</h4>
+      <p class="meta">68세 · 백사회 원로</p>
+      <p>보스 백청문에게도 규약을 들이대는 원로. 협약 3조를 만든 세대라 문구와 절차를 가장 중시한다. 화내지 않고 "규약이 그렇다"로 끝낸다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="ndang" data-group="x" data-label="당의사" data-zh="唐醫生">
+      <div class="mpic"><img src="img/npc-dang.jpg" alt="당의사" width="848" height="1280"><span class="zh" lang="zh-Hant">唐醫生</span></div>
+      <div class="mb"><h4>당의사</h4>
+      <p class="meta">54세 · 무면허 의사</p>
+      <p>성채 안 무면허 진료소의 의사. 어느 조직 편도 아니다. 무뚝뚝하고 건조하며, 환자의 사정은 묻지 않는다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="nchimgyo" data-group="c" data-label="침교" data-zh="沈嬌">
+      <div class="mpic"><img src="img/npc-chimgyo.jpg" alt="침교" width="848" height="1280"><span class="zh" lang="zh-Hant">沈嬌</span></div>
+      <div class="mb"><h4>침교</h4>
+      <p class="meta">28세 · 침귀의 조카딸</p>
+      <p>침귀 대신 직접 움직이는 실무자. 웃음이 많고 계산이 빠르며, 조건을 깔끔하게 정리해서 말한다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="nlim" data-group="x" data-label="임여사" data-zh="林太">
+      <div class="mpic"><img src="img/npc-lim.jpg" alt="임여사" width="848" height="1280"><span class="zh" lang="zh-Hant">林太</span></div>
+      <div class="mb"><h4>임여사</h4>
+      <p class="meta">51세 · 해풍당 대리인</p>
+      <p>해풍당의 얼굴. 청홍회·백사회·침가 모두와 거래하되 누구 편도 아니다. 감정 없이 사실만 말한다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="nyang" data-group="x" data-label="양경사" data-zh="梁Sir">
+      <div class="mpic"><img src="img/npc-yang.jpg" alt="양경사" width="848" height="1280"><span class="zh" lang="zh-Hant">梁Sir</span></div>
+      <div class="mb"><h4>양경사</h4>
+      <p class="meta">38세 · 성채 담당 경찰</p>
+      <p>뇌물을 받으면서도 큰 사건은 무시하지 못하는 사람. 담배를 달고 살고, 늘 피곤한 얼굴이다.</p>
+    </div>
+    </article>
+    <article class="mini ph" data-key="ngwak" data-group="x" data-label="곽할머니" data-zh="霍婆婆">
+      <div class="mpic"><img src="img/npc-gwak.jpg" alt="곽할머니" width="848" height="1280"><span class="zh" lang="zh-Hant">霍婆婆</span></div>
+      <div class="mb"><h4>곽할머니</h4>
+      <p class="meta">70세 · 국수 공장 주인</p>
+      <p>성채에서 평생을 산 노인. 사람 보는 눈이 좋고 말투가 투박하지만 속은 따뜻하다.</p>
+    </div>
+    </article>
+    <article class="mini ph late" data-key="t" data-group="a" data-label="진태령" data-zh="陳泰嶺">
+      <div class="mpic"><img src="img/npc-taeryeong.jpg" alt="진태령" width="960" height="540"><span class="zh" lang="zh-Hant">陳泰嶺</span></div>
+      <div class="mb"><h4>진태령</h4>
+      <p class="meta">故人 · 전 청홍회 보스</p>
+      <p>위지우와 아호를 주워 키웠다. 3년 전에 세상을 떠났다.</p>
+    </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 장소 ============ -->
+<style>
+.pl{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+.pl-tabs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pl-tabs button{width:100%;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;padding:12px 14px;background:transparent;color:var(--paper);border:1px solid var(--line);cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
+.pl-tabs button .n{grid-row:1/3;font:500 12px/1 var(--mono);color:var(--dim)}
+.pl-tabs button .k{font:600 16px/1.3 var(--sans)}
+.pl-tabs button .z{font:700 13px/1.2 var(--hanja);letter-spacing:.2em;color:var(--dim)}
+.pl-tabs button:hover{background:var(--ink2)}
+.pl-tabs button[aria-selected="true"]{background:var(--ink2);border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.pl-tabs button[aria-selected="true"] .n{color:var(--red)}
+.pl-view{display:grid;gap:18px}
+.scene{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#0a0807}
+.scene>img{display:block;width:100%;height:100%;object-fit:cover}
+.thumbs{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.thumbs button{width:72px;height:44px;padding:0;border:2px solid rgba(236,226,200,.35);background:#000;cursor:pointer;overflow:hidden;opacity:.75;transition:opacity .2s,border-color .2s}
+.thumbs button[aria-pressed="true"]{border-color:var(--paper);opacity:1}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.scene .cap{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--mono);letter-spacing:.22em;color:rgba(236,226,200,.75);text-shadow:0 1px 6px #000}
+.pl-info{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+.pl-info h3{font:900 clamp(26px,4vw,36px)/1.2 var(--serif)}
+.pl-info h3 span{margin-left:12px;font:700 clamp(16px,2.6vw,20px)/1 var(--hanja);letter-spacing:.3em;color:var(--dim)}
+.pl-info .tag{margin:8px 0 12px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;color:var(--lime)}
+.pl-info p.d{font-size:15px;color:#d6ccb4;max-width:60ch}
+.pl-info h4{margin:0 0 8px;font:500 12px/1 var(--mono);letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.pl-info ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.pl-info li{padding-left:16px;position:relative}
+.pl-info li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:2px;background:var(--red)}
+.pl-info .sense{margin-top:14px;font-size:13.5px;color:var(--dim)}
+@media (max-width:900px){.pl{grid-template-columns:1fr}
+.pl-tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:6px}
+.pl-tabs li{flex:0 0 auto;min-width:0;scroll-snap-align:start}
+.pl-tabs button{width:auto;min-width:150px}
+.pl-info{grid-template-columns:1fr}}
+</style>
+<section class="sec panel" id="places" aria-labelledby="pl-t">
+  <div class="sec-head">
+    <h2 id="pl-t">주요 장소</h2><span class="zh" lang="zh-Hant">場所</span>
+    <p>이야기가 벌어지는 일곱 군데. 장소를 누르면 그곳의 밤 풍경과 설명이 나온다.</p>
+  </div>
+  <div class="pl">
+    <ul class="pl-tabs" role="tablist" aria-label="장소 선택" id="tabs"></ul>
+    <div class="pl-view" id="view" role="tabpanel" aria-live="polite">
+      <div class="scene" id="scene"></div>
+      <div class="pl-info" id="info"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 하단 ============ -->
+<style>
+.foot{max-width:1120px;margin:90px auto 0;padding:28px 20px 60px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim)}
+.foot .brand{font-size:18px}
+.foot a.top{text-decoration:none;letter-spacing:.12em}
+.foot a.top:hover{color:var(--paper)}
+</style>
+<footer class="foot">
+  <span class="brand" lang="zh-Hant">九龍城寨</span>
+  <span>구룡성채 · 1992</span>
+</footer>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- 입장 화면: 빗줄기 ---- */
+  var gate = document.getElementById('gate'), cv = document.getElementById('rain'), cx = cv.getContext('2d'), drops = [], raf = 0, W = 0, H = 0;
+  function size(){ var d = Math.min(window.devicePixelRatio || 1, 2); W = gate.clientWidth; H = gate.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d,0,0,d,0,0); }
+  function seedDrops(){ drops = []; var n = Math.round(W * H / 9000); for (var i = 0; i < n; i++) drops.push({x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 18, v: 9 + Math.random() * 9}); }
+  function draw(){
+    cx.clearRect(0,0,W,H); cx.strokeStyle = 'rgba(190,205,230,.28)'; cx.lineWidth = 1; cx.beginPath();
+    for (var i = 0; i < drops.length; i++){ var p = drops[i]; cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.l * .22, p.y + p.l); if (!reduce){ p.y += p.v; p.x -= p.v * .22; if (p.y > H){ p.y = -p.l; p.x = Math.random() * W + 40; } } }
+    cx.stroke(); if (!reduce) raf = requestAnimationFrame(draw);
+  }
+  size(); seedDrops(); draw();
+  window.addEventListener('resize', function(){ size(); seedDrops(); if (reduce) draw(); });
+
+  /* ---- 배경음 (홍콩 느와르 재즈 · 트럼펫과 색소폰 · 반복 재생) ---- */
+  var A = { el:null, on:false, fade:null };
+  var BGM_VOL = .6;
+  function buildBgm(){
+    var a = new Audio('audio/bgm.mp3'); a.loop = true; a.preload = 'auto'; a.volume = 0; A.el = a; return true;
+  }
+  function fadeTo(v, ms, done){
+    var a = A.el; if (!a) return; clearInterval(A.fade);
+    var from = a.volume, t0 = Date.now();
+    A.fade = setInterval(function(){
+      var k = Math.min(1, (Date.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (v - from) * k));
+      if (k >= 1){ clearInterval(A.fade); if (done) done(); }
+    }, 40);
+  }
+  var sndBtn = document.getElementById('snd');
+  function setSnd(on){
+    A.on = on; sndBtn.setAttribute('aria-pressed', on); sndBtn.setAttribute('aria-label', on ? '배경음 끄기' : '배경음 켜기');
+    var a = A.el; if (!a) return;
+    if (on){
+      var p = a.play(); if (p && p.catch) p.catch(function(e){ try { console.warn('bgm', e); } catch(_){} A.on = false; sndBtn.setAttribute('aria-pressed', false); });
+      fadeTo(BGM_VOL, 2500);
+    } else { fadeTo(0, 700, function(){ if (!A.on) a.pause(); }); }
+  }
+  function startBgm(){ try { if (!A.el && !buildBgm()) return; setSnd(true); } catch(e){ try { console.warn('bgm', e); } catch(_){} } }
+  sndBtn.addEventListener('click', function(){ try { if (!A.el){ startBgm(); return; } setSnd(!A.on); } catch(e){} });
+  document.addEventListener('visibilitychange', function(){ if (!A.el || !A.on) return; if (document.hidden) A.el.pause(); else A.el.play().catch(function(){}); });
+
+  function enter(){
+    if (gate.classList.contains('open')) return;
+    startBgm();
+    gate.classList.add('open'); document.body.classList.remove('locked');
+    setTimeout(function(){ cancelAnimationFrame(raf); gate.hidden = true; }, reduce ? 0 : 1350);
+    try { window.scrollTo(0,0); } catch(e){}
+  }
+  document.getElementById('enter').addEventListener('click', enter);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !gate.hidden && document.activeElement === document.body) enter(); });
+
+  /* ---- 장소 ---- */
+  var PLACES = [
+    { id:'mansion', imgs:[['img/p-mansion.jpg','철문 앞에 세워 둔 검은 세단과 불이 켜진 위지우 저택','저택 정문'],['img/p-mansion-study.jpg','녹색 뱅커스 램프와 서류가 놓인 비 오는 밤의 서재','서재'],['img/p-mansion-bedroom.jpg','스탠드 불빛이 켜진 비 오는 밤의 저택 침실','침실']], ko:'위지우 저택', zh:'魏宅', tag:'성채 외곽 언덕 · 청홍회',
+      d:'성채가 내려다보이는 외곽 언덕의 저택. 서재에서는 장부와 서류가 정리되고, 위층 침실과 뒤뜰은 선점한 목격자가 머무는 자리가 된다. 백청문이 협약을 들고 찾아오는 곳이기도 하다. 가정부 칭아줌마가 집안을 돌본다.',
+      go:['서재에서 위지우와 마주 앉는다','백청문의 공동 관할 확인이 이곳에서 이뤄진다','아호가 곁에서 감시하고 안내한다'],
+      sense:'젖은 자갈 냄새, 식은 찻잔, 먼 곳에서 들리는 성채의 소음.' },
+    { id:'mahjong', imgs:[['img/p-mahjong.jpg','붉은 차양과 네온 간판이 있는 비 오는 밤의 마작관','마작관 앞']], ko:'마작관', zh:'麻雀館', tag:'성채 입구 근처 · 청홍회',
+      d:'청홍회가 운영하는 마작관. 패 섞는 소리 뒤에서 장부가 쌓이고, 뒷문 골목은 경계구역과 가까워서, 목격자를 쫓고 막는 일이 가장 먼저 벌어지는 자리다.',
+      go:['뒷골목에서 삼자 대치가 시작된다','도박 사업의 하루를 가까이서 본다','뒷문 골목은 성채 입구와 이어진다'],
+      sense:'담배 연기, 마작패 부딪치는 소리, 문 위에서 눅눅해진 붉은 부적.' },
+    { id:'street', imgs:[], ko:'입구 큰길 상가', zh:'大街', tag:'성채 입구 · 청홍회',
+      d:'성채 입구로 이어지는 큰길의 상가. 환전소와 대부소의 간판이 나란히 붙어 있고, 청홍회의 장부와 자금이 이곳에서 오간다. 낮에는 평범한 상가라 눈에 띄지 않는다.',
+      go:['환전소와 대부소는 청홍회가 쥔 사업이다','사람 눈이 많아 쫓고 숨는 장면의 무대가 된다','큰길을 벗어나면 마작관 뒷골목이 이어진다'],
+      sense:'지폐 세는 소리, 철제 셔터가 올라가는 소리, 간판에서 번지는 붉은 불빛.' },
+    { id:'market', imgs:[], ko:'야시장 거리', zh:'夜市', tag:'성채 외곽 · 청홍회',
+      d:'성채 외곽을 따라 늘어선 야시장. 노점과 가게들이 청홍회에 보호비를 내고 장사한다. 밤마다 사람이 몰려 소란스럽고, 그 틈에서는 눈에 띄지 않게 움직일 수 있다.',
+      go:['노점 사이마다 청홍회의 눈이 깔려 있다','인파 속에서 쫓고 숨기에 좋다','보호비를 걷으러 다니는 청홍회 사람을 볼 수 있다'],
+      sense:'기름 튀는 소리, 호객하는 목소리, 전구 불빛에 번지는 김.' },
+    { id:'inner', imgs:[['img/p-inner1.jpg','빨래와 전선이 걸린 성채 내부의 좁은 골목','골목'],['img/p-inner2.jpg','초록 네온 간판이 켜진 성채 내부의 치과 앞','무면허 치과 앞'],['img/p-inner3.jpg','옥상에서 내려다본 네온이 번지는 성채','옥상에서 본 성채']], ko:'성채 내부', zh:'城內', tag:'안골목 · 진료소 · 우물 · 소공장 · 백사회',
+      d:'겹겹이 쌓인 건물 사이로 햇빛이 닿지 않는 미로. 백사회가 쥔 안골목에는 무면허 치과와 약방이 늘어선 진료소 골목, 물을 나눠 주는 지하 우물, 밀가루와 기름 냄새가 나는 소공장 골목이 이어진다. 옥상의 빨래와 안테나 사이는 몸을 숨기기 좋다. 이권 분쟁이 시작되는 곳이다.',
+      go:['소공장 골목에서는 밀가루와 기름 냄새가 난다','옥상은 몸을 숨기기 좋은 자리다','진료소 골목과 지하 우물은 백사회가 쥐고 있고, 치료와 물을 대가로 은신처를 내준다'],
+      sense:'밀가루와 약 냄새, 머리 위에서 흔들리는 전선, 좁은 곳에서 울리는 발소리.' },
+    { id:'port', imgs:[['img/p-port.jpg','가로등 아래 컨테이너와 크레인이 보이는 밤안개 낀 항만','항만 창고 앞']], ko:'항만 창고', zh:'港倉', tag:'항만 · 청홍회 · 해풍당',
+      d:'컨테이너가 층층이 쌓인 항만 창고. 청홍회의 항만 사업이 돌아가는 곳이고, 해풍당의 외부 자금이 지나가는 길목이기도 하다. 밤안개가 짙은 날이 많다.',
+      go:['항만 사업의 물건과 장부가 오간다','해풍당은 중립을 지키며 지켜본다','폭우가 오면 침수가 잦은 곳이다'],
+      sense:'녹슨 철과 바닷물 냄새, 멀리서 울리는 뱃고동.' },
+    { id:'hospital', imgs:[['img/p-hospital.jpg','초록 십자 간판이 보이는 비 젖은 골목의 병원 입구','병원 입구']], ko:'사립병원', zh:'私立醫院', tag:'성채 밖 · 의료',
+      d:'성채 밖에 있는 사립병원. 다치거나 쓰러졌을 때 찾는 곳이다. 성채 안의 무면허 치과와 달리 밝고 조용하다. 돌봄과 선택이 갈리는 장면의 무대가 된다.',
+      go:['부상과 응급 상황이 정리되는 곳이다','성채 바깥의 질서가 시작되는 지점이다','복도의 불빛은 새벽에도 꺼지지 않는다'],
+      sense:'소독약 냄새, 복도 끝의 형광등 소리, 젖은 우산에서 떨어지는 물.' }
+  ];
+
+  var tabs = document.getElementById('tabs'), scene = document.getElementById('scene'), info = document.getElementById('info'), cur = 0;
+  function photo(p, k){
+    if (!p.imgs.length){ scene.innerHTML = '<div class="noimg"><span lang="zh-Hant">' + esc(p.zh) + '</span><em>이미지 준비 중</em></div>'; return; }
+    var im = p.imgs[k];
+    scene.innerHTML = '<img src="' + im[0] + '" alt="' + esc(im[1]) + '" width="1280" height="720"><span class="cap">' + esc(im[2]) + ' · 1992</span>' +
+      (p.imgs.length > 1 ? '<div class="thumbs">' + p.imgs.map(function(x, n){ return '<button type="button" aria-label="' + esc(x[2]) + '" aria-pressed="' + (n === k) + '" data-n="' + n + '"><img src="' + x[0] + '" alt=""></button>'; }).join('') + '</div>' : '');
+    Array.prototype.forEach.call(scene.querySelectorAll('.thumbs button'), function(b){ b.addEventListener('click', function(){ photo(p, +b.getAttribute('data-n')); }); });
+  }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function show(i, focus){
+    cur = i; var p = PLACES[i];
+    Array.prototype.forEach.call(tabs.querySelectorAll('button'), function(b, k){ var on = k === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    photo(p, 0);
+    info.innerHTML = '<div><h3>' + esc(p.ko) + '<span lang="zh-Hant">' + esc(p.zh) + '</span></h3><p class="tag">' + esc(p.tag) + '</p><p class="d">' + esc(p.d) + '</p></div>' +
+      '<div><h4>여기서는</h4><ul>' + p.go.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="sense">' + esc(p.sense) + '</p></div>';
+  }
+  var NAMES = ['world','factions','cast','places'];
+  var links = document.querySelectorAll('.nav li a');
+  function route(){
+    var h = (location.hash || '').replace('#','');
+    if (NAMES.indexOf(h) < 0) h = 'world';
+    NAMES.forEach(function(n){ document.getElementById(n).hidden = (n !== h); });
+    Array.prototype.forEach.call(links, function(a){ if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    try { window.scrollTo(0,0); } catch(e){}
+  }
+  window.addEventListener('hashchange', route); route();
+
+  function subtabs(secId, barId){
+    var sec = document.getElementById(secId), bar = document.getElementById(barId), items = Array.prototype.slice.call(sec.querySelectorAll('[data-key]')), btns = [], cur = 0;
+    function pick(i, focus){
+      cur = i;
+      items.forEach(function(el, k){ el.hidden = (k !== i); });
+      btns.forEach(function(b, k){ var on = k === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    }
+    items.forEach(function(el, i){
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','tab');
+      b.innerHTML = esc(el.getAttribute('data-label')) + '<small lang="zh-Hant">' + esc(el.getAttribute('data-zh')) + '</small>';
+      b.addEventListener('click', function(){ pick(i); }); bar.appendChild(b); btns.push(b);
+    });
+    bar.addEventListener('keydown', function(e){
+      var n = items.length, k = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') k = (cur + 1) % n; else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') k = (cur + n - 1) % n;
+      if (k !== null){ e.preventDefault(); pick(k, true); }
+    });
+    pick(0);
+  }
+  function groupedCast(){
+    var sec = document.getElementById('cast'), gbar = document.getElementById('gr-cast'), bar = document.getElementById('st-cast');
+    var items = Array.prototype.slice.call(sec.querySelectorAll('[data-key]'));
+    var groups = [['a','청홍회','青紅會'],['b','백사회','白蛇會'],['c','침가','沈家'],['x','그 밖의 사람들','其他']];
+    var gi = 0, ci = 0, list = [], tabs = [], gbtns = [];
+    function show(){
+      items.forEach(function(el){ el.hidden = true; });
+      if (list[ci]) list[ci].hidden = false;
+      tabs.forEach(function(b, k){ var on = k === ci; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    }
+    function build(){
+      list = items.filter(function(el){ return el.getAttribute('data-group') === groups[gi][0]; });
+      bar.innerHTML = ''; tabs = [];
+      list.forEach(function(el, i){
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','tab');
+        b.innerHTML = esc(el.getAttribute('data-label')) + '<small lang="zh-Hant">' + esc(el.getAttribute('data-zh')) + '</small>';
+        b.addEventListener('click', function(){ ci = i; show(); }); bar.appendChild(b); tabs.push(b);
+      });
+      ci = 0; show();
+    }
+    groups.forEach(function(g, i){
+      var n = items.filter(function(el){ return el.getAttribute('data-group') === g[0]; }).length;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'g-' + g[0]; b.setAttribute('role','tab');
+      b.innerHTML = esc(g[1]) + '<small lang="zh-Hant">' + esc(g[2]) + '</small><em>' + n + '</em>';
+      b.addEventListener('click', function(){ gi = i; gbtns.forEach(function(x, k){ x.setAttribute('aria-selected', k === i); }); build(); });
+      gbar.appendChild(b); gbtns.push(b);
+    });
+    bar.addEventListener('keydown', function(e){
+      var n = tabs.length, k = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') k = (ci + 1) % n; else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') k = (ci + n - 1) % n;
+      if (k !== null){ e.preventDefault(); ci = k; show(); tabs[k].focus(); }
+    });
+    gbtns[0].setAttribute('aria-selected', true); gbtns.forEach(function(x, k){ if (k) x.setAttribute('aria-selected', false); });
+    build();
+  }
+  subtabs('factions','st-fac'); groupedCast();
+
+  PLACES.forEach(function(p, i){
+    var li = document.createElement('li'); li.setAttribute('role','presentation');
+    li.innerHTML = '<button type="button" role="tab" id="tab-' + p.id + '" aria-controls="view"><span class="n">0' + (i + 1) + '</span><span class="k">' + esc(p.ko) + '</span><span class="z" lang="zh-Hant">' + esc(p.zh) + '</span></button>';
+    li.firstChild.addEventListener('click', function(){ show(i); });
+    tabs.appendChild(li);
+  });
+  tabs.addEventListener('keydown', function(e){
+    var n = PLACES.length, k = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') k = (cur + 1) % n;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') k = (cur + n - 1) % n;
+    else if (e.key === 'Home') k = 0; else if (e.key === 'End') k = n - 1;
+    if (k !== null){ e.preventDefault(); show(k, true); }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

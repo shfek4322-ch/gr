@@ -195,9 +195,11 @@ background:
 .fac-grid{display:grid;grid-template-columns:1fr;gap:22px}
 .fac-grid .fac{max-width:860px}
 .fac [hidden],.others[hidden],.person[hidden],.mini[hidden],.fac[hidden]{display:none}
-.fac{--c:var(--red);position:relative;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:22px 20px 24px;background:var(--ink2);border:1px solid var(--line);border-top:3px solid var(--c)}
+.fac{--c:var(--red);position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:start;gap:20px;padding:22px 20px 24px;background:var(--ink2);border:1px solid var(--line);border-top:3px solid var(--c)}
 .fac.b{--c:var(--lime)}.fac.c{--c:var(--amber)}
-.hang{position:relative;padding-top:26px}
+.hang{position:relative;padding-top:26px;width:92px}
+.fac>div:not(.hang){min-width:0}
+@media (max-width:520px){.fac{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:20px 16px 22px}.hang{width:76px}.hang .board{padding:14px 8px;font-size:30px}}
 .hang::before,.hang::after{content:"";position:absolute;top:0;width:2px;height:26px;background:var(--dim)}
 .hang::before{left:12px}.hang::after{right:12px}
 .hang .board{writing-mode:vertical-rl;text-orientation:upright;font:900 clamp(34px,4vw,46px)/1.15 var(--hanja);letter-spacing:.14em;padding:18px 12px;border:3px solid var(--c);color:var(--c);filter:url(#worn);text-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent);min-height:190px;display:flex;align-items:center;justify-content:center}
@@ -344,7 +346,7 @@ background:
         <p class="role">백사회 보스</p>
         <ul class="stats"><li>35세</li><li>ISTP</li></ul>
         <p>백사회를 이끄는 보스. 조직의 자산을 챙기고, 무면허 의료 구역까지 직접 돌본다. 표정이 없고 느슨하며, 감정은 시선과 행동으로만 드러난다. 협약 3조를 근거로 경계구역 목격자의 공동 관할을 주장하고, 올 때마다 위지우와 부딪친다.</p>
-        <dl class="likes"><dt>외형</dt><dd>검은 반묶음에 옆으로 넘긴 앞머리, 어두운 셔츠에 긴 코트</dd><dt>말투</dt><dd>평탄한 반존대, 단답, 조직의 논리</dd></dl>
+        <dl class="likes"><dt>외형</dt><dd>헝클어진 검은 머리, 이마와 눈가로 흘러내린 잔머리, 어두운 셔츠에 긴 코트</dd><dt>말투</dt><dd>평탄한 반존대, 단답, 조직의 논리</dd></dl>
         <div class="say"><b lang="zh-Hant">協議第三條。交界見到嘅人,兩邊一齊管。</b><i>협약 3조예요. 경계에서 본 사람은 양쪽이 같이 관리해요.</i></div>
       </div>
     </article>
@@ -561,7 +563,7 @@ background:
       sense:'젖은 자갈 냄새, 식은 찻잔, 먼 곳에서 들리는 성채의 소음.' },
     { id:'mahjong', imgs:[['img/p-mahjong.jpg','붉은 차양과 네온 간판이 있는 비 오는 밤의 마작관','마작관 앞']], ko:'마작관', zh:'麻雀館', tag:'성채 입구 근처 · 청홍회',
       d:'청홍회가 운영하는 마작관. 패 섞는 소리 뒤에서 장부가 쌓이고, 뒷문 골목은 경계구역과 가까워서, 목격자를 쫓고 막는 일이 가장 먼저 벌어지는 자리다.',
-      go:['뒷골목에서 삼자 대치가 시작된다','도박 사업의 하루를 가까이서 본다','뒷문 골목은 성채 입구와 이어진다'],
+      go:['경계구역 목격자를 쫓고 막는 일이 벌어진다','도박 사업의 하루를 가까이서 본다','뒷문 골목은 성채 입구와 이어진다'],
       sense:'담배 연기, 마작패 부딪치는 소리, 문 위에서 눅눅해진 붉은 부적.' },
     { id:'street', imgs:[['img/p-street1.jpg','셔터가 내려간 상가와 자전거가 늘어선 흐린 날의 큰길','낮의 큰길'],['img/p-street2.jpg','창구 유리 너머로 지폐 더미와 계산기가 보이는 환전소','환전소 창구'],['img/p-street3.jpg','붉은 네온 간판 아래 자전거가 서 있는 비 오는 밤의 상가','밤의 큰길']], ko:'입구 큰길 상가', zh:'大街', tag:'성채 입구 · 청홍회',
       d:'성채 입구로 이어지는 큰길의 상가. 환전소와 대부소의 간판이 나란히 붙어 있고, 청홍회의 장부와 자금이 이곳에서 오간다. 낮에는 평범한 상가라 눈에 띄지 않는다.',

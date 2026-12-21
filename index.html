@@ -181,7 +181,8 @@ background:
 
 <!-- ============ 세력 ============ -->
 <style>
-.subtabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 24px;padding-bottom:8px}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding-bottom:8px}
+@media (max-width:720px){.subtabs{flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none;gap:6px}.subtabs button{padding:8px 12px;font-size:14px;gap:6px}.subtabs button small{font-size:11px;letter-spacing:.08em}.groups button{padding:8px 12px}}
 .subtabs button{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:baseline;gap:8px;padding:10px 16px;background:transparent;color:var(--paper);border:1px solid var(--line);cursor:pointer;font:600 15px/1.2 var(--sans);transition:background .2s,color .2s,border-color .2s}
 .subtabs button small{font:700 12px/1 var(--hanja);letter-spacing:.14em;color:var(--dim)}
 .subtabs button:hover{background:var(--ink2)}
@@ -470,9 +471,9 @@ background:
 .pl-info li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:2px;background:var(--red)}
 .pl-info .sense{margin-top:14px;font-size:13.5px;color:var(--dim)}
 @media (max-width:900px){.pl{grid-template-columns:1fr}
-.pl-tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:6px}
-.pl-tabs li{flex:0 0 auto;min-width:0;scroll-snap-align:start}
-.pl-tabs button{width:auto;min-width:150px}
+.pl-tabs{flex-direction:row;flex-wrap:wrap;gap:8px;padding-bottom:6px}
+.pl-tabs li{flex:1 1 calc(50% - 8px);min-width:0}
+.pl-tabs button{width:100%;min-width:0}
 .pl-info{grid-template-columns:1fr}}
 </style>
 <section class="sec panel" id="places" aria-labelledby="pl-t">
